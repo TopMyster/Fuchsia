@@ -1,5 +1,6 @@
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/b928e532-4ce8-4acb-a1b6-2ff9945da83c" width="128" alt="Fuchsia Icon"/>
+  <img width="128" alt="Fuchsia" src="https://github.com/user-attachments/assets/f7619199-1b53-40be-a117-6b9b59f9945d#gh-light-mode-only" />
+  <img width="128" alt="Fuchsia" src="https://github.com/user-attachments/assets/448cad74-6741-4588-b458-f769fae5f042#gh-dark-mode-only" />
   <h1>Fuchsia</h1>
   <h4>All your apps & websites. Organized</h4>
 </div>
