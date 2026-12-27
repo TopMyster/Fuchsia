@@ -8,19 +8,26 @@ struct RunWorkFlow: View {
     var body: some View {
         if !workflows.isEmpty {
             if let workflow = workflows.first(where: { $0.id == CurrFlow }) {
-                Text(workflow.title)
-                    .font(.largeTitle)
-                
-                Button("Open Workflow", systemImage: "play.fill"){
-                    RunFlow(current: workflow)
-                    StartHaptic.toggle()
+                VStack(spacing: 20) {
+                    Text(workflow.title)
+                        .font(.largeTitle)
+                    
+                    Button("Open Workflow", systemImage: "play.fill"){
+                        RunFlow(current: workflow)
+                        StartHaptic.toggle()
+                    }
+                    .buttonStyle(.borderless)
+                    .font(.title3)
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 10)
+                    .glassEffect(
+                        .regular.tint(
+                            Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                        )
+                    )
+                    .foregroundStyle(.white)
+                    .sensoryFeedback(.alignment, trigger: StartHaptic)
                 }
-                .buttonStyle(.borderless)
-                .font(.title3)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .glassEffect(.regular)
-                .sensoryFeedback(.alignment, trigger: StartHaptic)
             }
             
         } else {

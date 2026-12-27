@@ -19,6 +19,9 @@ struct ContentView: View {
                     Image(systemName: "plus")
                         .padding(.horizontal, 20)
                         .padding(.vertical, 5)
+                        .foregroundStyle(
+                            Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                        )
                 }
                 .buttonStyle(.borderless)
                 .glassEffect(CreatingFlow ? .regular : .identity)
@@ -32,6 +35,9 @@ struct ContentView: View {
                     Image(systemName: "play.fill")
                         .padding(.horizontal, 20)
                         .padding(.vertical, 5)
+                        .foregroundStyle(
+                            Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                        )
                 }
                 .buttonStyle(.borderless)
                 .glassEffect(!CreatingFlow ? .regular : .identity)
@@ -91,6 +97,7 @@ struct ContentView: View {
                     )
                 }
             }
+            .navigationSplitViewColumnWidth(min: 200, ideal: 250, max: 350)
         }, detail: {
             let curr = workflows.first(where: { $0.id == CurrFlow })
             if CreatingFlow {

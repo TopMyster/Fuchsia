@@ -61,6 +61,9 @@ struct CreatingWorkflow: View {
                                 Button("Add App") {
                                     Picker.toggle()
                                 }
+                                .foregroundStyle(
+                                    Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                                )
                                 .fileImporter(isPresented: $Picker, allowedContentTypes: [.application], allowsMultipleSelection: true)
                                 {result in
                                     if case .success(let urls) = result {
@@ -153,6 +156,9 @@ struct CreatingWorkflow: View {
                                         DraftWebsite = ""
                                     }
                                 }
+                                .foregroundStyle(
+                                    Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                                )
                                 .disabled(DraftSiteTitle.isEmpty || DraftWebsite.isEmpty)
                             }
                         }
@@ -213,18 +219,30 @@ struct CreatingWorkflow: View {
                 }
                 .padding(15)
                 
+                let isDisabled = NewTitle.isEmpty || (NewApps.isEmpty && NewWebsites.isEmpty)
+                
                 Button("Create Workflow") {
-                    if !NewTitle.isEmpty && (!NewApps.isEmpty || !NewWebsites.isEmpty) {
+                    if !isDisabled {
                         modelContext.insert(Workflow(title: NewTitle, websites: NewWebsites, apps: NewApps))
                         NewTitle = ""
                         NewApps = []
                         NewWebsites = []
-                        CreatingFlow = false                        
+                        CreatingFlow = false
                     }
                 }
+                .buttonStyle(.borderless)
                 .fontWeight(.semibold)
-                .padding(20)
-                .disabled(NewTitle.isEmpty || (NewApps.isEmpty && NewWebsites.isEmpty))
+                .padding(10)
+                .glassEffect(
+                    .regular.tint(
+                        Color(red: 0xD5 / 255.0, green: 0x37 / 255.0, blue: 0x61 / 255.0)
+                            .opacity(isDisabled ? 0.3 : 1)
+                    )
+                )
+                .foregroundStyle(.white)
+                .opacity(isDisabled ? 0.5 : 1)
+                .disabled(isDisabled)
+
             }
             .padding(25)
         }
