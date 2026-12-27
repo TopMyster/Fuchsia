@@ -5,6 +5,8 @@
   <h4>All your apps & websites. Organized</h4>
 </div>
 
+
+
 Fuchsia is a productivity app for macOS that lets you organize your apps and websites into your own customizable workflows. With just one click, you can launch an entire workflow, opening all the apps and websites you need for a specific task or goal. Whether you're managing projects, separating work from personal activities, or organizing your everyday tasks, Fuchsia helps you stay organized and work more efficiently.
 
 <br> 
@@ -53,6 +55,10 @@ You can install Fuchsia by installing one of the ```.dmg``` on the [release page
 ## Contributing
 
 Just make a PR or an Issue and I will look into it.
+
+## Community
+
+Join our [Discord server](https://discord.gg/6XQkVZmUbU) for bug reports, feature requests, and chatting.
 
 ## License
 
