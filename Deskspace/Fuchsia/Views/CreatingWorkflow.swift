@@ -19,6 +19,7 @@ struct CreatingWorkflow: View {
     @State private var isHoveredApp: Bool = false
     @State private var currHoveredSite: UUID? = nil
     @State private var currHoveredApp: UUID? = nil
+    @Binding var CurrFlow: UUID
     var body: some View {
         ScrollView {
             VStack {
@@ -223,10 +224,12 @@ struct CreatingWorkflow: View {
                 
                 Button("Create Workflow") {
                     if !isDisabled {
-                        modelContext.insert(Workflow(title: NewTitle, websites: NewWebsites, apps: NewApps))
+                        let NewWorkflow = Workflow(title: NewTitle, websites: NewWebsites, apps: NewApps)
+                        modelContext.insert(NewWorkflow)
                         NewTitle = ""
                         NewApps = []
                         NewWebsites = []
+                        CurrFlow = NewWorkflow.id
                         CreatingFlow = false
                     }
                 }

@@ -8,6 +8,7 @@ struct ContentView: View {
     @State var CurrFlow: UUID = UUID()
     @State var isHoveredFlow: Bool = false
     @State var CurrHoveredFlow: UUID? = nil
+    @AppStorage("IsNewUser") var NewUser: Bool = true
     var body: some View {
         NavigationSplitView(sidebar: {
             HStack {
@@ -68,19 +69,18 @@ struct ContentView: View {
                                 Label("Delete", systemImage: "trash")
                             }
                         }
-                        if (isHoveredFlow && CurrHoveredFlow == flow.id) {
-                            Button(role: .destructive) {
-                                withAnimation(.spring) {
-                                    modelContext.delete(flow)
-                                }
-                            } label: {
-                                withAnimation(.spring) {
-                                    Image(systemName: "multiply")
-                                }
+                        Button(role: .destructive) {
+                            withAnimation(.spring) {
+                                modelContext.delete(flow)
                             }
-                            .buttonStyle(.borderless)
-                            .padding(.horizontal, 15)
+                        } label: {
+                            withAnimation(.spring) {
+                                Image(systemName: "multiply")
+                            }
                         }
+                        .buttonStyle(.borderless)
+                        .padding(.horizontal, 15)
+                        .opacity(isHoveredFlow && CurrHoveredFlow == flow.id ? 1 : 0)
                     }
                     .onHover {hover in
                         if hover {
@@ -101,11 +101,15 @@ struct ContentView: View {
         }, detail: {
             let curr = workflows.first(where: { $0.id == CurrFlow })
             if CreatingFlow {
-                CreatingWorkflow(CreatingFlow: $CreatingFlow)
+                CreatingWorkflow(CreatingFlow: $CreatingFlow, CurrFlow: $CurrFlow)
             } else {
                 RunWorkFlow(CurrFlow: $CurrFlow)
                     .navigationTitle((curr != nil) ? curr!.title : "Fuchsia")
             }
+        })
+        .sheet(isPresented: $NewUser, content: {
+            Onboarding()
+                .frame(width: 350, height: 400)
         })
         .onAppear {
             if let firstTab = workflows.first {
